@@ -304,8 +304,8 @@ export async function activate(context: vscode.ExtensionContext): Promise<WikiSt
     }),
     vscode.window.tabGroups.onDidChangeTabGroups(updateStatus),
   );
-  // The NoteSpace icon in the activity bar opens the workspace panel: pages, tasks and the API
-  // client are all there, so the sidebar only launches it (and gives the space back).
+  // Reopening the sidebar also restores its last view. Only launch while the NoteSpace tab
+  // is closed, so restoring the view leaves the sidebar and the active editor alone.
   const launcher = vscode.window.createTreeView('notespace.start', {
     treeDataProvider: { getTreeItem: (item: vscode.TreeItem) => item, getChildren: () => [] },
   });
@@ -314,6 +314,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<WikiSt
     launcher.onDidChangeVisibility((event) => {
       if (
         !event.visible ||
+        plannerPanel.visible ||
         !vscode.workspace.getConfiguration('notespace').get<boolean>('sidebar.openPanel', true)
       )
         return;

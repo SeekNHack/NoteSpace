@@ -1281,7 +1281,7 @@
         "notespace.sidebar.openPanel": {
           "type": "boolean",
           "default": true,
-          "description": "Clicking the NoteSpace icon in the activity bar opens the NoteSpace tab and closes the sidebar."
+          "description": "Clicking the NoteSpace icon in the activity bar opens the NoteSpace tab and closes the sidebar only if the tab is not already open."
         }
       }
     },
