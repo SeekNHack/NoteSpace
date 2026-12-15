@@ -308,10 +308,10 @@ try {
   await f.locator('.db-toolbar button', { hasText: 'Table' }).click();
   // Page properties under the title edit the same front matter.
   await f.locator('.db-title', { hasText: 'Apollo' }).click();
-  await poll(
-    async () => (await f.locator('.wiki-article .wiki-props').count()) === 1,
-    'properties panel',
-  );
+  const valueMargin = await f
+    .locator('.wiki-article .wiki-props .prop-row > dd').first()
+    .evaluate((cell) => getComputedStyle(cell).margin);
+  assert.equal(valueMargin, '0px', 'property value cell should have no margin');
   await f.locator('.wiki-props .prop-value[aria-label^="points"]').click();
   await f.locator('.wiki-props .prop-input').fill('13');
   await f.locator('.wiki-props .prop-input').press('Enter');
