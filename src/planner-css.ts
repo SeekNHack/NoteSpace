@@ -430,7 +430,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--ws-hover)}
 .wiki-props{margin:0;display:grid;gap:1px}
 .prop-row{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr);align-items:center;min-height:30px}
 .prop-row dt{display:flex;align-items:center;gap:6px;color:var(--ws-muted);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.prop-row dd{display:flex;align-items:center;gap:4px;margin:0;min-width:0}
+.wiki-props > .prop-row > dd{display:flex;align-items:center;gap:4px;margin:0;min-width:0}
 .prop-row dd>.btn{opacity:0;width:24px;height:24px}.prop-row:hover dd>.btn,.prop-row dd>.btn:focus-visible{opacity:1}
 .prop-value{display:inline-flex;align-items:center;min-height:26px;max-width:100%;padding:2px 8px;border:0;border-radius:6px;background:none;color:var(--ws-fg);cursor:text;text-align:left;font:inherit;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .prop-value:hover{background:var(--ws-hover)}
