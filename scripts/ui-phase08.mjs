@@ -35,11 +35,18 @@ try {
   // The activity bar icon opens the NoteSpace tab and gives the sidebar space back.
   await page.locator('.activitybar [aria-label*="NoteSpace"]').first().click();
   const ws = await frameWith(page, '.nav', 'workspace panel');
-  await poll(async () => !(await page.locator('.part.sidebar').isVisible()), 'sidebar closed');
+  const sidebar = page.locator('.part.sidebar');
+  await sidebar.waitFor({ state: 'hidden' });
+  // Restoring the launcher should keep the sidebar open while we use the Wiki.
+  await page.keyboard.press('Control+b');
+  await sidebar.waitFor({ state: 'visible' });
   await ws.locator('.nav [data-nav=wiki]').click();
   const tree = ws.locator('.wiki-nav');
   const guides = tree.locator('.wiki-node.section', { hasText: 'Guides' });
   await guides.waitFor();
+  assert.ok(await sidebar.isVisible(), 'the primary sidebar stays open after Ctrl+B');
+  await page.keyboard.press('Control+b');
+  await sidebar.waitFor({ state: 'hidden' });
   await guides.locator('.twisty').click();
   // Only Guides is expanded: its direct children.
   const children = async () =>
